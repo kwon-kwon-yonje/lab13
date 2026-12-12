@@ -87,7 +87,7 @@ namespace kwonyonje2649061
 		updateDay();
 		testDay();
 	}
-	void print(std::ostream& os = std::cout) const
+	virtual void print(std::ostream& os = std::cout) const
 	{
 		switch(month)
 		{
@@ -163,6 +163,14 @@ namespace kwonyonje2649061
 		this->updateDay();
 		return *this;
 	}
+	// 2. 클래스1.h: 지난 실습에서 만든 클래스에 다음을 추가
+
+// -print함수를 가상으로 
+
+// -가상소멸자
+
+
+	virtual ~dayOfYear() {}
 
     };
 }

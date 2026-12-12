@@ -1,3 +1,4 @@
+#pragma once
 #include "dayOfYear.h"
 
 // 3. 클래스3.h: 클래스1을 공개적으로 상속하는 클래스3 정의
@@ -29,7 +30,11 @@ namespace kwonyonje2649061
         date( int y = 2026, int m = 1, int d = 1 ): dayOfYear{m,d}, year{y}{testYear();}
         int getYear() const {return year;}
         void setYear(int y) {year = y; testYear();}
-        void print(std::ostream& os = std::cout) const
+// 3. 클래스3.h: 지난 실습에서 만든 클래스를 이용
+
+// -print함수를 가상으로 
+
+        virtual void print(std::ostream& os = std::cout) const override
         {
             os.width(4); os << year << " , ";
             dayOfYear::print(os);

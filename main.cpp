@@ -1,0 +1,58 @@
+#include "date.h"
+#include <memory>
+#include <vector>
+
+int main()
+{
+    using namespace kwonyonje2649061;
+    date d{2026,12,3}; d.print();
+    dayOfYear c{d}; //슬라이싱 문제
+
+    // -slicing problem
+
+// 클래스3 객체를 원하는 값으로 초기화하여 선언한 후 print함수 호출
+
+// 클래스1 객체를 클래스3 객체로 초기화하여 선언한 후 print함수 호출
+
+// -slicing problem defeated (pointer)
+
+// 클래스3 객체를 가리키는 포인터변수 선언한 후 print함수 호출
+
+// 클래스1을 가리키는 포인터변수를 선언, 클래스3 객체를 가리키는 포인터변수를 할당 후 print함수 호출
+    date* dPtr{&d}; dPtr -> print();
+    dayOfYear* cPtr{dPtr}; cPtr -> print(); //슬라이싱 문제 해결
+
+// -slicing problem defeated (dynamic)
+
+// 클래스1을 가리키는 포인터변수를 선언, 클래스3으로 동적할당, print함수 호출, 동적할당 해제
+
+// -slicing problem defeated (smart pointer)
+
+// 스마트포인터로도 테스트
+    dayOfYear* bPtr{ new date{2026, 11, 14} }; bPtr -> print();
+
+    std::unique_ptr<dayOfYear> uPtr{std::make_unique<date>(2026, 12, 25)}; uPtr->print();
+
+// std::vector로도 테스트
+
+// 클래스1 객체형 std::vector를 선언하고 첫번째에는 클래스1형, 두번째에는 클래스3형을 넣어준 후 각각 print함수 호출
+
+// 포인터변수, 동적할당, 스마트포인터
+    std::vector<dayOfYear> vd;
+    vd.push_back(c);
+    vd.push_back(d);
+    for (const auto& vi: vd) vi.print();
+
+    std::vector<dayOfYear*> vp;
+    vp.push_back(dPtr);
+    vp.push_back(cPtr);
+    vp.push_back(bPtr);
+    for (const auto& vi: vp) vi -> print();
+
+    std::vector<std::unique_ptr<dayOfYear>> vs;
+    vs.push_back(std::move(uPtr));
+    vs.push_back(std::make_unique<dayOfYear>(12,3));
+    for (const auto& vi : vs) vi ->print();
+
+    return 0;
+}
